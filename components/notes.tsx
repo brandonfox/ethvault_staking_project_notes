@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "./ui/table";
 import { Button } from "./ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from "./ui/dialog";
@@ -8,7 +9,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
 import { Label } from "./ui/label";
-import { Pencil, Trash2, Plus } from "lucide-react";
+import { Pencil, Trash2, Plus, Eye } from "lucide-react";
 
 interface Note {
     id: string;
@@ -292,12 +293,24 @@ export function Notes() {
                     ) : (
                         notes.map((note) => (
                             <TableRow key={note.id}>
-                                <TableCell className="font-medium">{note.title}</TableCell>
+                                <TableCell className="font-medium">
+                                    <Link href={`/notes/${note.id}`} className="hover:underline">
+                                        {note.title}
+                                    </Link>
+                                </TableCell>
                                 <TableCell>{note.note}</TableCell>
                                 <TableCell>{formatDate(note.created)}</TableCell>
                                 <TableCell>{formatDate(note.updated)}</TableCell>
                                 <TableCell className="text-right">
                                     <div className="flex justify-end gap-2">
+                                        <Link href={`/notes/${note.id}`}>
+                                            <Button
+                                                variant="ghost"
+                                                size="icon"
+                                            >
+                                                <Eye className="h-4 w-4" />
+                                            </Button>
+                                        </Link>
                                         <Button
                                             variant="ghost"
                                             size="icon"
